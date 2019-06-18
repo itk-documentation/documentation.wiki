@@ -29,28 +29,28 @@ Tested on CentOS 7 with kernel version 3.10.0-957.21.2.el7.x86_64, ROOT version 
 
 ## Setting up udev rules
 
-5. udev rules are needed to make the virtual serial ports accessible. Place the following in a new file, `/etc/udev/rules.d/99-nivisa.rules`.
+8. udev rules are needed to make the virtual serial ports accessible. Place the following in a new file, `/etc/udev/rules.d/99-nivisa.rules`.
 ```
 KERNEL=="ttyACM0", SUBSYSTEM=="tty", MODE="0666"
 KERNEL=="ttyACM1", SUBSYSTEM=="tty", MODE="0666"
 ```
-6. At this point a reboot may be required to apply the rules.
+9. At this point a reboot may be required to apply the rules.
 
 ## Compiling ITSDAQ
 
-7. Ensure that ROOT is in the PATH. This can be done by running `source /usr/local/share/root/bin/thisroot.sh`.
+10. Ensure that ROOT is in the PATH. This can be done by running `source /usr/local/share/root/bin/thisroot.sh`.
 
-8. Enter the `itsdaq-sw` directory.
+11. Enter the `itsdaq-sw` directory.
 
-9. It is now necessary to find out which port the LV supply is connected at. This can be done by running `NIvisaic` (GUI) or `lsni -a` (CLI) with the power supply on and off; the power supply is the entry which disappears when it is turned off. On our system this was `ASRL5::INSTR`.
+12. It is now necessary to find out which port the LV supply is connected at. This can be done by running `NIvisaic` (GUI) or `lsni -a` (CLI) with the power supply on and off; the power supply is the entry which disappears when it is turned off. On our system this was `ASRL5::INSTR`.
 
 When the power supply is turned off and on again, it disappears but does not reappear in the NI device list (likewise, `/dev/ttyACM0` disappears and isn't recreated). Unplugging it from the computer and reinserting the cable, possibly also restarting the supply again, may fix this.
 
-10. The name of the LV supply's port is currently hardcoded in the file `macros/LoadSupplies.cpp`. Under `case 4`, make sure `char psName[20] = "ASRL5::INSTR" is set as appropriate.
+13. The name of the LV supply's port is currently hardcoded in the file `macros/LoadSupplies.cpp`. Under `case 4`, make sure `char psName[20] = "ASRL5::INSTR" is set as appropriate.
 
-11. In `macros/Stavelet.cpp`, `Int_t lvtype` must be set to 4.
+14. In `macros/Stavelet.cpp`, `Int_t lvtype` must be set to 4.
 
-12. Now recompile ITSDAQ with VISA support:
+15. Now recompile ITSDAQ with VISA support:
 ```
 python waf clean
 python waf configure --enable-visa --with-boost=/usr/lib64/  --enable-tests --enable-compile-macros
@@ -60,8 +60,20 @@ python waf install
 
 ## Running ITSDAQ
 
-12. Ensure that the environment variables SCTDB_USER (institution identifier) and ITSDAQ_LOCATION (machine identifier) are set as required.
+16. Ensure that the environment variables SCTDB_USER (institution identifier) and ITSDAQ_LOCATION (machine identifier) are set as required.
 
-13. It should now be possible to execute `./RUNITSDAQ.sh` from the `itsdaq-sw` directory.
+17. Create pipes to communicate with the Nexys board:
+```
+mkfifo /tmp/hsioPipe.toHsio
+mkfifo /tmp/hsioPipe.fromHsio
+```
+18. Start the background process which uses these pipes. The executable is located in `bin/hsioPipe` in the `itsdaq-sw` directory, and must be run as root:
+```
+sudo itsdaq-sw/bin/hsioPipe --eth p1p1,e0:dd:cc:bb:aa:00 --file /tmp/hsioPipe.toHsio,/tmp/hsioPipe.fromHsio
+```
 
-14. From the DCS menu, it should be possible to select `LV On` and `LV Off` to turn the LV power supply on and off, as a test.
+(The MAC address above is hardcoded in the board's firmware, except for the last two digits, which can be varied using jumpers.)
+
+19. It should now be possible to execute `./RUNITSDAQ.sh` from the `itsdaq-sw` directory.
+
+20. From the DCS menu, it should be possible to select `LV On` and `LV Off` to turn the LV power supply on and off, as a test.
