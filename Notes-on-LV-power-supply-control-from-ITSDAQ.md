@@ -29,12 +29,12 @@ Tested on CentOS 7 with kernel version 3.10.0-957.21.2.el7.x86_64, ROOT version 
 
 ## Setting up udev rules
 
-8. udev rules are needed to make the virtual serial ports accessible. Place the following in a new file, `/etc/udev/rules.d/99-nivisa.rules`.
+8. udev rules are needed to make the virtual serial ports accessible to non-root users. Place the following in a new file, `/etc/udev/rules.d/99-nivisa.rules`.
 ```
 KERNEL=="ttyACM0", SUBSYSTEM=="tty", MODE="0666"
 KERNEL=="ttyACM1", SUBSYSTEM=="tty", MODE="0666"
 ```
-9. At this point a reboot may be required to apply the rules.
+9. At this point a reboot may be required to apply the rules. (Just reloading the rules with `sudo udevadm control --reload-rules && udevadm trigger` was not confirmed to work but may.)
 
 ## Compiling ITSDAQ
 
