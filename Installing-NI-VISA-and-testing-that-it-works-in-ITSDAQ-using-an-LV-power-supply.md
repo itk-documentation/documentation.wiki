@@ -38,7 +38,7 @@ KERNEL=="ttyACM1", SUBSYSTEM=="tty", MODE="0666"
 
 ## Compiling ITSDAQ
 
-10. Ensure that ROOT is in the PATH. This can be done by running `source /usr/local/share/root/bin/thisroot.sh`.
+10. Ensure that ROOT is in the PATH.
 
 11. Enter the `itsdaq-sw` directory.
 
