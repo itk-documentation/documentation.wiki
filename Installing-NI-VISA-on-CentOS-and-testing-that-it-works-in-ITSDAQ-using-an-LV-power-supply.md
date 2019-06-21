@@ -1,5 +1,3 @@
-This page is currently unfinished.
-
 The following instructions are based on those at:
 * http://www.ni.com/product-documentation/54754/en/
 * https://twiki.cern.ch/twiki/bin/viewauth/Atlas/ITSDAQHvLvInterlock
@@ -17,7 +15,7 @@ Tested on CentOS 7 with kernel version 3.10.0-957.21.2.el7.x86_64, ROOT version 
 
 3. To access more recent device drivers, NI says that a repository update must be installed. To do this, extract `DriverUpdates.zip` and select the file appropriate to your distribution (e.g. `ni-pxiplatformservices-18.1.0_RHEL7CentOS7.rpm`). Install this as in step 2.
 
-4. Install NI-VISA packages. (Some of these may not be necessary?):  
+4. Install NI-VISA packages. (Some of these may not be necessary):  
 `sudo yum install nivisa nivisa-devel nivisa-config ni-488.2 ni-daqmx ni-visa-interactive-control`
 
 5. Ensure that the kernel is up-to-date (May not be necessary):
@@ -25,7 +23,7 @@ Tested on CentOS 7 with kernel version 3.10.0-957.21.2.el7.x86_64, ROOT version 
 
 6. Reboot the machine.
 
-7. Run `sudo dkms autoinstall`. (TODO: this step fails with the error `niswdk/18.1.1f1 autoinstall failed due to missing dependencies: nicdrk niscdk`, but this doesn't seem to matter.)
+7. Run `sudo dkms autoinstall`. (On one system this was tested on, this step fails with the error `niswdk/18.1.1f1 autoinstall failed due to missing dependencies: nicdrk niscdk`, but this doesn't seem to matter.)
 
 ## Setting up permissions
 
