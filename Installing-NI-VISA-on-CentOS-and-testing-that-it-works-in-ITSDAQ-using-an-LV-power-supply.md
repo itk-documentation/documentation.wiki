@@ -47,7 +47,7 @@ KERNEL=="ttyACM1", SUBSYSTEM=="tty", MODE="0666"
 
 When the power supply is turned off and on again, it disappears but does not reappear in the NI device list (likewise, `/dev/ttyACM0` disappears and isn't recreated). Unplugging it from the computer and reinserting the cable, possibly also restarting the supply again, may fix this.
 
-14. The name of the LV supply's port is currently hardcoded in the file `macros/LoadSupplies.cpp`. Under `case 4`, make sure `char psName[20] = "ASRL5::INSTR" is set as appropriate.
+14. The name of the LV supply's port is currently hardcoded in the file `macros/LoadSupplies.cpp`. Under `case 4`, make sure `char psName[20] = "ASRL5::INSTR"` is set as appropriate.
 
 15. In `macros/Stavelet.cpp`, `Int_t lvtype` must be set to 4.
 
