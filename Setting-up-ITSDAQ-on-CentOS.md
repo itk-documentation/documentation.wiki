@@ -65,6 +65,8 @@ When the power supply is turned off and on again, it may disappear and not reapp
 
 You may need to return to step 8 and add a udev rule for the device if it isn't one of those already listed there. Conversely, you may remove any udev rule you are not actually using if you wish (though, as the device name can change unpredictably when disconnecting and reconnecting the device, it is best to keep all the rules from step 8).
 
+Note also that, for LV power supplies, ITSDAQ is capable of detecting which model is connected (e.g. TTi MX180TP vs TTi TSX3510P), but to do so it needs to be able to send and receive data from the supply. (For HV supplies, there is no such automatic detection.) It therefore makes a reasonable guess at what the serial port settings may be (9600 baud, 8 bits, no parity, 1 stop bit). If these are different, and you cannot change them on the supply itself, you will need to account for it in the code. The relevant files are likely to be `macros/LoadSupplies.cpp`, `ttidll/TTi.cpp` (for LV supplies), and `khvdll/TkHV.cpp` (for most HV supplies).
+
 14. Make sure that the file `SCTDAQ_VAR/config/power_supplies.json` exists. If not, copy `power_supplies.example.json` from the root of the ITSDAQ source tree. Then edit the file as appropriate: make sure that it contains only those supplies which are actually connected, or ITSDAQ will fail to run.
 
 15. Now recompile ITSDAQ. Omit `--enable-visa` if you do not wish to use VISA.
