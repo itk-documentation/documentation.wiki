@@ -13,7 +13,7 @@ This section is not needed if you are using the new VISA-less driver.
   * `DriverUpdates.zip`
 
 2. Install the NI repository addon:
-    sudo rpm -i rpm_RHEL7CentOS7.rpm
+`sudo rpm -i rpm_RHEL7CentOS7.rpm`
 
 3. To access more recent device drivers, NI says that a repository update must be installed. To do this, extract `DriverUpdates.zip` and select the file appropriate to your distribution (e.g. `ni-pxiplatformservices-18.1.0_RHEL7CentOS7.rpm`). Install this as in step 2.
 
