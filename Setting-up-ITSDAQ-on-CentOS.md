@@ -8,7 +8,7 @@ Tested on CentOS 7 with kernel version 3.10.0-957.21.2.el7.x86_64, ROOT version 
 
 This section is not needed if you are using the new VISA-less driver.
 
-1. From the Supporting Files [the driver download page](http://www.ni.com/download/ni-linux-device-drivers-2018/7664/en/), download the following. (The main file `NI Linux Device Drivers.zip` contains the RPM packages for all distributions.)
+1. From the Supporting Files on [the driver download page](http://www.ni.com/download/ni-linux-device-drivers-2018/7664/en/), download the following. (The main file `NI Linux Device Drivers.zip` contains the RPM packages for all distributions.)
   * the repository addon, called `rpm_DISTRIBUTION.rpm`, where DISTRIBUTION corresponds to your distribution (e.g. rpm_RHEL7CentOS7.rpm).
   * `DriverUpdates.zip`
 
