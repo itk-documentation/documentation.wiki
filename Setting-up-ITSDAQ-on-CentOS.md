@@ -25,11 +25,11 @@ This section is not needed if you are using the new VISA-less driver.
 
 6. Reboot the machine.
 
-7. Run `sudo dkms autoinstall`. (On one system this was tested on, this step fails with the error `niswdk/18.1.1f1 autoinstall failed due to missing dependencies: nicdrk niscdk`, but this doesn't seem to matter.)
+7. Run `sudo dkms autoinstall`. This step will need to be repeated every time the kernel is updated, because NI-VISA includes various kernel modules which need to be rebuilt. (On one system this was tested on, this step fails with the error `niswdk/18.1.1f1 autoinstall failed due to missing dependencies: nicdrk niscdk`, but this doesn't seem to matter.)
 
 ## Setting up permissions
 
-8. udev rules are needed to make the virtual serial ports accessible to non-root users. Place the following in a new file, `/etc/udev/rules.d/99-nivisa.rules`, and then run `sudo udevadm control --reload-rules && udevadm trigger`.
+8. udev rules are needed to make the virtual serial ports accessible to non-root users. Place the following in a new file, `/etc/udev/rules.d/99-itsdaq.rules`, and then run `sudo udevadm control --reload-rules && udevadm trigger`.
 ```
 KERNEL=="ttyACM0", SUBSYSTEM=="tty", MODE="0666"
 KERNEL=="ttyACM1", SUBSYSTEM=="tty", MODE="0666"
@@ -90,7 +90,7 @@ mkfifo /tmp/hsioPipe.fromHsio
 ```
 sudo itsdaq-sw/bin/hsioPipe --eth p1p1,e0:dd:cc:bb:aa:00 --file /tmp/hsioPipe.toHsio,/tmp/hsioPipe.fromHsio
 ```
-The MAC address above is hardcoded in the board's firmware, except for the last two digits, which can be varied using jumpers.
+The MAC address above is hardcoded in the board's firmware, except for the last two digits, which can be varied using switches.
 
 `p1p1` is the name of the Ethernet adapter to which the Nexys DAQ board is connected, on our system. On your system, it can be found by running `ifconfig` from the command line and trying the values shown (typically these are of the forms `eth0`, `eth1`, `enp4s0f0`, `enp5s0`, etc., but not `lo` or anything that is obviously a Wi-Fi connection).
 
