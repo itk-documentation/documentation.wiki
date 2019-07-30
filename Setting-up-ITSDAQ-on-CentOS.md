@@ -59,7 +59,9 @@ KERNEL=="ttyS3", SUBSYSTEM=="tty", MODE="0666"
 
 When using NI-VISA, this can be done by running `NIvisaic` (GUI), `visaconf` (GUI) or `lsni` (CLI) with the power supply on and off; the power supply is the entry which disappears when it is turned off. On our system this was `ASRL5::INSTR`.
 
-When not using NI-VISA, this can be done by running `ls /dev/tty*` (CLI) with the power supply on and off; again, the power supply is the entry which disappears. Serial port connections appear as `/dev/ttyS*`, serial-over-USB connections appear as `/dev/ttyACM*`, and connections through a serial-to-USB adapter appear as `/dev/ttyUSB*`. 
+When not using NI-VISA, this can be done by running `ls /dev/tty*` (CLI) with the power supply on and off; again, the power supply is the entry which disappears. Serial port connections appear as `/dev/ttyS*`, serial-over-USB connections appear as `/dev/ttyACM*`, and connections through a serial-to-USB adapter appear as `/dev/ttyUSB*`.
+
+For USB connections (/dev/ttyACMx and /dev/ttyUSBx), _x_ may change. It is recommended to locate the device's entry in `/dev/serial/by-id/` (it should be obvious from the file name which file corresponds to which device, e.g. `/dev/serial/by-id/usb-TTi_MX_Series_PSU_483216-if00`), and use this instead of `/dev/ttyACM0` or `/dev/ttyUSB0`, as this is persistent.
 
 When the power supply is turned off and on again, it may disappear and not reappear in the NI device list (likewise, `/dev/ttyACM0` may disappear and not reappear). Unplugging it from the computer and reinserting the cable, possibly also restarting the supply again, may fix this. Unfortunately, there is no straightforward solution for this.
 
