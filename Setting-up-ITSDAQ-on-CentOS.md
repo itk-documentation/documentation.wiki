@@ -41,7 +41,9 @@ This section is not needed if you are using the new VISA-less driver.
 
 11. Enter the `itsdaq-sw` directory.
 
-12. Compile ITSDAQ. Omit `--enable-visa` if you do not wish to use VISA.
+12. Two hard-coded constants in `macros/Stavelet.cpp` determine how power supplies are loaded. These are `lvtype` and `hvtype`. Setting them to 0 stops supplies from being loaded automatically, and setting them to positive values selects various hard-coded setups. For the purposes of this guide, ensure they are both set to -1. This causes the power supply configuration to be loaded from a JSON file - see below.
+
+13. Compile ITSDAQ. Omit `--enable-visa` if you do not wish to use VISA.
 ```
 python waf configure --enable-visa --with-boost=/usr/lib64/  --enable-tests --enable-compile-macros
 python waf build
@@ -49,11 +51,11 @@ python waf install
 ```
 ## Configuring serial devices
 
-13. ITSDAQ usually expects serial devices to be configured in a particular way: a baud rate of 9600, 8 data bits, no parity, 1 stop bit, no flow control, and line feed (`0x0A`) as the termination character. If possible, set these settings on the device itself. Also make sure that the device is in RS-232 mode and not in, e.g., GPIB mode. This step is not applicable to the Cambridge ITk HV supply or the Cambridge Temperature Interlock, whose settings cannot be changed.
+14. ITSDAQ usually expects serial devices to be configured in a particular way: a baud rate of 9600, 8 data bits, no parity, 1 stop bit, no flow control, and line feed (`0x0A`) as the termination character. If possible, set these settings on the device itself. Also make sure that the device is in RS-232 mode and not in, e.g., GPIB mode. This step is not applicable to the Cambridge ITk HV supply or the Cambridge Temperature Interlock, whose settings cannot be changed.
 
 If your device has different serial communication settings, and you cannot change them, you will need to account for it in the code. The relevant files are likely to be `macros/LoadSupplies.cpp`, `ttidll/TTi.cpp` (for LV supplies), and `khvdll/TkHV.cpp` (for most HV supplies).
 
-14. It is now necessary to find out which device names in the system represent which serial devices (LV/HV supplies, temperature interlock etc.).
+15. It is now necessary to find out which device names in the system represent which serial devices (LV/HV supplies, temperature interlock etc.).
 
 When using NI-VISA, this can be done by running `NIvisaic` (GUI), `visaconf` (GUI) or `lsni` (CLI) with the power supply on and off; the power supply is the entry which disappears when it is turned off. On our system this was `ASRL5::INSTR`.
 
@@ -72,22 +74,22 @@ Any ambiguity can be resolved by turning a device off and seeing which device fi
 
 Occasionally NI-VISA devices/Unix device files may disappear and not reappear when a power supply is restarted. This is most likely with USB connections and can usually be resolved by reconnecting the USB cable or restarting the supply repeatedly.
 
-15. Make sure that the file `$SCTDAQ_VAR/config/power_supplies.json` exists. If not, copy `config/power_supplies.json` from the root of the ITSDAQ source tree. Then edit the file as appropriate:
+16. Make sure that the file `$SCTDAQ_VAR/config/power_supplies.json` exists. If not, copy `config/power_supplies.json` from the root of the ITSDAQ source tree. Then edit the file as appropriate:
 * Make sure that it contains only those supplies which are actually connected, or ITSDAQ will fail to start.
-* There is no need to specify both `psName` and `psNameVISA`.
+* The `psName` field should contain either a path to a device file (e.g. `/dev/ttyS0`) or a VISA address (e.g. `ASRL5::INSTR`), depending on whether VISA is being used.
 * The "channel" field is only relevant to LV supplies, and will be assumed to be 1 if omitted.
 * The "deviceType" field is only relevant to HV supplies. 0 (default) corresponds to newer Keithley supplies (2410 and 2657A), 1 corresponds to older Keithley supplies (236, 237, 487), and 2 corresponds to the Cambridge ITk HV supply.
 
 ## Running ITSDAQ
 
-16. Ensure that the environment variables SCTDB_USER (institution identifier) and ITSDAQ_LOCATION (machine identifier) are set as required.
+17. Ensure that the environment variables SCTDB_USER (institution identifier) and ITSDAQ_LOCATION (machine identifier) are set as required.
 
-17. Create pipes to communicate with the DAQ board (Nexys/Atlys):
+18. Create pipes to communicate with the DAQ board (Nexys/Atlys):
 ```
 mkfifo /tmp/hsioPipe.toHsio
 mkfifo /tmp/hsioPipe.fromHsio
 ```
-18. Start the background process which uses these pipes. The executable is located in `bin/hsioPipe` in the `itsdaq-sw` directory, and must be run as root:
+19. Start the background process which uses these pipes. The executable is located in `bin/hsioPipe` in the `itsdaq-sw` directory, and must be run as root:
 ```
 sudo itsdaq-sw/bin/hsioPipe --eth p1p1,e0:dd:cc:bb:aa:00 --file /tmp/hsioPipe.toHsio,/tmp/hsioPipe.fromHsio
 ```
@@ -95,4 +97,4 @@ The MAC address above is hardcoded in the board's firmware, except for the last 
 
 `p1p1` is the name of the Ethernet adapter to which the Nexys DAQ board is connected, on our system. On your system, it can be found by running `ifconfig` from the command line and trying the values shown (typically these are of the forms `eth0`, `eth1`, `enp4s0f0`, `enp5s0`, etc., but not `lo` or anything that is obviously a Wi-Fi connection).
 
-19. Execute `./RUNITSDAQ.sh` from the `itsdaq-sw` directory. If all was configured correctly, ITSDAQ will print some information about the serial devices connected to the console and display the GUI.
+20. Execute `./RUNITSDAQ.sh` from the `itsdaq-sw` directory. If all was configured correctly, ITSDAQ will print some information about the serial devices connected to the console and display the GUI.
